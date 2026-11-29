@@ -1,8 +1,18 @@
-import Programming from "../../assets/images/programming.webp"
 import EdgeComputing from "../../assets/images/edgeComputing.webp"
 import Car from "../../assets/images/car.webp"
+import Programming from "../../assets/images/programming.webp"
 
 export const projects = [
+  {
+    title: "DeviceChannel — Interfaz multiprotocolo",
+    description:
+      "Componente reutilizable en C# para integrar en sistemas grandes: dispositivos Modbus TCP y MQTT tras un único contrato.",
+    details:
+      "Componente pequeño y reutilizable, pensado para integrarse en proyectos más grandes, que nace de mi experiencia desarrollando la capa edge de un MES. Es además la implementación de referencia de mi artículo «Una interfaz de software para protocolos industriales». Quien consume los datos programa contra IDeviceChannel y recibe siempre un Reading con el mismo tipo de valor, sin saber qué protocolo hay debajo; añadir un protocolo nuevo es implementar la interfaz una vez más, sin tocar los canales existentes. Incluye canales Modbus TCP (NModbus) y MQTT (MQTTnet), errores modelados con Result en lugar de excepciones, configuración de la instalación desde JSON, un esclavo Modbus en memoria para probar sin hardware y una demo de una habitación de hospital con cinco dispositivos repartidos entre ambos protocolos. Stack: C#, .NET 9, NModbus, MQTTnet.",
+    github: "https://github.com/bmcutting/multi-protocol-device-interface",
+    deploy: null,
+    image: Programming,
+  },
   {
     title: "DealerNode — ERP automotriz",
     description:
@@ -22,15 +32,5 @@ export const projects = [
     github: null,
     deploy: null,
     image: EdgeComputing,
-  },
-  {
-    title: "CodeAgenda",
-    description:
-      "Aplicación de ejemplo en .NET para organizar proyectos de programación y aprender nuevas tecnologías.",
-    details:
-      "CodeAgenda está desarrollada siguiendo los principios de CQRS y DDD (Domain-Driven Design). Utiliza Entity Framework Core para el acceso a datos, Mediator para la comunicación entre componentes y AutoMapper para simplificar el mapeo entre objetos. Incluye pruebas unitarias con xUnit. Su arquitectura modular y desacoplada facilita la mantenibilidad y escalabilidad del código.",
-    github: "https://github.com/bmcutting/CodeAgenda",
-    deploy: null,
-    image: Programming,
   },
 ]
