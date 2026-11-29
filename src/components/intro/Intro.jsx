@@ -1,5 +1,5 @@
 import Brian from "../../assets/images/BrianPic.webp"
-import { FaGithub, FaLinkedinIn } from "react-icons/fa"
+import { FaFileDownload, FaGithub, FaLinkedinIn } from "react-icons/fa"
 
 export const Intro = () => {
   return (
@@ -73,6 +73,25 @@ export const Intro = () => {
             className="px-4 py-2 bg-blue-600 text-white rounded hover:bg-blue-500 duration-400 hover:scale-130 transition-transform"
           >
             <FaLinkedinIn className="text-4xl" />
+          </a>
+        </div>
+        <div className="mt-6 flex flex-wrap items-center justify-center gap-3">
+          <a
+            href="/cv/Brian-Michel-Morales-CV-ES.pdf"
+            download
+            className="inline-flex items-center gap-2 rounded-lg bg-primary dark:bg-primaryDark px-5 py-2.5 font-semibold text-gray-950 dark:text-backgroundDark transition hover:brightness-95 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primaryInk dark:focus-visible:outline-primaryDark"
+          >
+            <FaFileDownload aria-hidden="true" />
+            Descargar CV
+          </a>
+          <a
+            href="/cv/Brian-Michel-Morales-CV-EN.pdf"
+            download
+            hrefLang="en"
+            className="inline-flex items-center gap-2 rounded-lg border border-gray-300 dark:border-white/15 px-5 py-2.5 font-semibold text-gray-900 dark:text-gray-100 transition hover:border-primaryInk hover:text-primaryInk dark:hover:border-primaryDark dark:hover:text-primaryDark focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primaryInk dark:focus-visible:outline-primaryDark"
+          >
+            <FaFileDownload aria-hidden="true" />
+            CV in English
           </a>
         </div>
       </div>
