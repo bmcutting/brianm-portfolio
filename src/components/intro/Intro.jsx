@@ -84,15 +84,6 @@ export const Intro = () => {
             <FaFileDownload aria-hidden="true" />
             Descargar CV
           </a>
-          <a
-            href="/cv/Brian-Michel-Morales-CV-EN.pdf"
-            download
-            hrefLang="en"
-            className="inline-flex items-center gap-2 rounded-lg border border-gray-300 dark:border-white/15 px-5 py-2.5 font-semibold text-gray-900 dark:text-gray-100 transition hover:border-primaryInk hover:text-primaryInk dark:hover:border-primaryDark dark:hover:text-primaryDark focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primaryInk dark:focus-visible:outline-primaryDark"
-          >
-            <FaFileDownload aria-hidden="true" />
-            CV in English
-          </a>
         </div>
       </div>
     </section>

@@ -2,6 +2,9 @@ import { FiArrowUpRight } from "react-icons/fi"
 import { CopyButton } from "./CopyButton"
 import { CONTACT_EMAIL } from "../../hooks/useContactForm"
 
+const CONTACT_PHONE = "+34659588759"
+const CONTACT_PHONE_DISPLAY = "+34 659 58 87 59"
+
 const InfoRow = ({ label, children }) => (
   <div className="grid grid-cols-1 sm:grid-cols-[7.5rem_minmax(0,1fr)] items-center gap-x-4 gap-y-1 py-3.5 border-t border-gray-200 dark:border-white/10">
     <dt className="font-mono text-xs uppercase tracking-wider text-gray-600 dark:text-gray-400">
@@ -46,6 +49,17 @@ export const ContactInfo = () => {
             <CopyButton text={CONTACT_EMAIL} label="email" />
           </div>
         </InfoRow>
+        <InfoRow label="Teléfono">
+          <div className="flex items-center justify-between gap-4">
+            <a
+              href={`tel:${CONTACT_PHONE}`}
+              className="min-w-0 break-words hover:text-primaryInk dark:hover:text-primaryDark transition-colors"
+            >
+              {CONTACT_PHONE_DISPLAY}
+            </a>
+            <CopyButton text={CONTACT_PHONE} label="teléfono" />
+          </div>
+        </InfoRow>
         <InfoRow label="LinkedIn">
           <ExternalLink href="https://www.linkedin.com/in/brian-michel-morales-cutting">
             Ver perfil<span className="sr-only"> de LinkedIn</span>
@@ -54,7 +68,7 @@ export const ContactInfo = () => {
         <InfoRow label="GitHub">
           <ExternalLink href="https://github.com/bmcutting">@bmcutting</ExternalLink>
         </InfoRow>
-        <InfoRow label="Ubicación">La Habana, Cuba · remoto</InfoRow>
+        <InfoRow label="Ubicación">Tarragona, España · remoto</InfoRow>
         <InfoRow label="Estado">
           <span className="flex items-center gap-2.5">
             <span
