@@ -2,7 +2,7 @@
 
 Portfolio personal de **Brian Michel Morales Cutting**, Desarrollador de Software e Ingeniero en Automática.
 
-### 🌐 [Ver el portfolio en vivo → brianm-portfolio.vercel.app](https://brianm-portfolio.vercel.app/)
+### 🌐 [Ver el portfolio en vivo → brianmichel.dev](https://brianmichel.dev/)
 
 Especializado en **React, TypeScript, Tailwind CSS** y **.NET / C#**. Con experiencia en desarrollo frontend, APIs REST y automatización industrial.
 
@@ -35,6 +35,6 @@ npm run preview  # previsualizar el build
 
 ## 🔗 Enlaces
 
-- 🌐 Portfolio: https://brianm-portfolio.vercel.app/
+- 🌐 Portfolio: https://brianmichel.dev/
 - 💼 LinkedIn: https://www.linkedin.com/in/brian-michel-morales-cutting
 - 🐙 GitHub: https://github.com/bmcutting
