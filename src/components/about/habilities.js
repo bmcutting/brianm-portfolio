@@ -1,30 +1,43 @@
+import { DiVisualstudio } from "react-icons/di"
+import { LuCable, LuDatabase, LuFlaskConical, LuLayers, LuNetwork } from "react-icons/lu"
+import {
+  SiCss3,
+  SiGit,
+  SiGithub,
+  SiHtml5,
+  SiJavascript,
+  SiMqtt,
+  SiTailwindcss,
+  SiVite,
+} from "react-icons/si"
 import Cs from "../../assets/icons/cs.svg"
-import Css from "../../assets/icons/css.svg"
 import Dotnet from "../../assets/icons/dotnet.svg"
-import Github from "../../assets/icons/github.svg"
-import HTML from "../../assets/icons/html.svg"
 import Postgresql from "../../assets/icons/postgresql.svg"
 import React from "../../assets/icons/react.svg"
-import Vs from "../../assets/icons/visualstudio.svg"
-import Tailwind from "../../assets/icons/tailwindcss.svg"
 import TypeScript from "../../assets/icons/typescript.svg"
-import JavaScript from "../../assets/icons/javascript.svg"
 
-export const habilities = [
-  // Backend
-  { img: Cs, label: "C#", type: "backend" },
-  { img: Dotnet, label: ".NET", type: "backend" },
-  { img: Postgresql, label: "PostgreSQL", type: "backend" },
+export const mainHabilities = [
+  { img: Cs, label: "C#" },
+  { img: Dotnet, label: ".NET" },
+  { img: React, label: "React" },
+  { img: TypeScript, label: "TypeScript" },
+  { img: Postgresql, label: "PostgreSQL" },
+]
 
-  // Frontend
-  { img: React, label: "React", type: "frontend" },
-  { img: TypeScript, label: "TypeScript", type: "frontend" },
-  { img: JavaScript, label: "JavaScript", type: "frontend" },
-  { img: HTML, label: "HTML", type: "frontend" },
-  { img: Css, label: "CSS", type: "frontend" },
-  { img: Tailwind, label: "Tailwind CSS", type: "frontend" },
-
-  // Others / herramientas
-  { img: Github, label: "Github", type: "others" },
-  { img: Vs, label: "Visual Studio", type: "others" },
+// Las que no tienen logo propio en react-icons llevan un símbolo genérico
+export const otherHabilities = [
+  { icon: SiJavascript, label: "JavaScript" },
+  { icon: SiTailwindcss, label: "Tailwind CSS" },
+  { icon: SiHtml5, label: "HTML" },
+  { icon: SiCss3, label: "CSS" },
+  { icon: SiVite, label: "Vite" },
+  { icon: LuDatabase, label: "Entity Framework Core" },
+  { icon: LuFlaskConical, label: "xUnit" },
+  { icon: LuLayers, label: "CQRS y DDD" },
+  { icon: LuCable, label: "Modbus TCP" },
+  { icon: LuNetwork, label: "PROFINET" },
+  { icon: SiMqtt, label: "MQTT" },
+  { icon: SiGit, label: "Git" },
+  { icon: SiGithub, label: "GitHub" },
+  { icon: DiVisualstudio, label: "Visual Studio" },
 ]

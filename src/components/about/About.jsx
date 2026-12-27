@@ -9,21 +9,17 @@ export const About = () => {
       data-section="about-me"
     >
       <div className="max-w-4/5 md:max-w-full mx-auto">
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-12 items-start">
-          <div className="flex flex-col items-center justify-center">
-            <h2 className="section-title mb-8 text-center text-gray-900 dark:text-gray-200">
-              Acerca de mí
-            </h2>
-            <Timeline />
-          </div>
-          <div className="flex flex-col h-full w-full">
-            <h2 className="section-title mb-2 text-center text-gray-900 dark:text-gray-200">
-              Habilidades
-            </h2>
-            <div className="flex-1 min-h-0">
-              <SkillsGrid />
-            </div>
-          </div>
+        <div className="mx-auto flex max-w-3xl flex-col items-center justify-center">
+          <h2 className="section-title mb-8 text-center text-gray-900 dark:text-gray-200">
+            Acerca de mí
+          </h2>
+          <Timeline />
+        </div>
+        <div className="mt-16 lg:mt-24">
+          <h2 className="section-title mb-8 text-center text-gray-900 dark:text-gray-200 lg:mb-12">
+            Habilidades
+          </h2>
+          <SkillsGrid />
         </div>
       </div>
     </section>
