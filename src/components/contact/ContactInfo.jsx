@@ -1,5 +1,6 @@
 import { FiArrowUpRight } from "react-icons/fi"
 import { CopyButton } from "./CopyButton"
+import { ShareButton } from "../share/ShareButton"
 import { CONTACT_EMAIL } from "../../hooks/useContactForm"
 
 const CONTACT_PHONE = "+34659588759"
@@ -79,6 +80,8 @@ export const ContactInfo = () => {
           </span>
         </InfoRow>
       </dl>
+
+      <ShareButton />
     </div>
   )
 }

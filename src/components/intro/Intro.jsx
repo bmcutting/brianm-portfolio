@@ -28,13 +28,15 @@ export const Intro = () => {
           <p className="max-w-[60ch] mx-auto lg:mx-0 text-base sm:text-lg md:text-xl leading-relaxed text-gray-600 dark:text-gray-400">
             Ingeniero en Automática con perfil híbrido entre automatización industrial y
             desarrollo fullstack. Backend con{" "}
-            <strong className="text-[#7c5cff] animate-pulse drop-shadow-md">
+            <strong className="text-[#7c5cff] animate-soft-pulse drop-shadow-md">
               .NET (C#)
             </strong>{" "}
             y PostgreSQL, frontend con{" "}
-            <strong className="text-[#61dafb] animate-pulse drop-shadow-md">React</strong>{" "}
+            <strong className="text-[#087ea4] dark:text-[#61dafb] animate-soft-pulse drop-shadow-md">
+              React
+            </strong>{" "}
             y{" "}
-            <strong className="text-[#3178c6] animate-pulse drop-shadow-md">
+            <strong className="text-[#3178c6] animate-soft-pulse drop-shadow-md">
               TypeScript
             </strong>
             , e integración de dispositivos industriales mediante Modbus, PROFINET, S7 y
@@ -57,24 +59,6 @@ export const Intro = () => {
             className="w-full h-full object-cover"
           />
         </div>
-        <div className="mt-6 flex gap-4">
-          <a
-            href="https://github.com/bmcutting"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="px-4 py-2 bg-gray-800 text-white rounded hover:bg-gray-700 duration-400 hover:scale-130 transition-transform"
-          >
-            <FaGithub className="text-4xl" />
-          </a>
-          <a
-            href="https://www.linkedin.com/in/brian-michel-morales-cutting"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="px-4 py-2 bg-blue-600 text-white rounded hover:bg-blue-500 duration-400 hover:scale-130 transition-transform"
-          >
-            <FaLinkedinIn className="text-4xl" />
-          </a>
-        </div>
         <div className="mt-6 flex flex-wrap items-center justify-center gap-3">
           <a
             href="/cv/Brian-Michel-Morales-CV-ES.pdf"
@@ -83,6 +67,24 @@ export const Intro = () => {
           >
             <FaFileDownload aria-hidden="true" />
             Descargar CV
+          </a>
+          <a
+            href="https://github.com/bmcutting"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="GitHub"
+            className="px-3 py-2.5 bg-gray-800 hover:bg-gray-700 text-white rounded duration-400 hover:scale-110 transition-transform"
+          >
+            <FaGithub aria-hidden="true" className="text-[22px]" />
+          </a>
+          <a
+            href="https://www.linkedin.com/in/brian-michel-morales-cutting"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="LinkedIn"
+            className="px-3 py-2.5 bg-blue-600 hover:bg-blue-500 text-white rounded duration-400 hover:scale-110 transition-transform"
+          >
+            <FaLinkedinIn aria-hidden="true" className="text-[22px]" />
           </a>
         </div>
       </div>
