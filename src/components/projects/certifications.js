@@ -8,7 +8,7 @@ import AprendeSQL from "../../assets/images/aprendeSQL.webp"
 export const certifications = [
   {
     id: 1,
-    title: "EF SET English Certificate",
+    title: "EF SET English Certificate — C1 Advanced",
     issuer: "EF SET",
     date: "2024",
     category: "Idioma",
