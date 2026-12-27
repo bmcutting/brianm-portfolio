@@ -5,7 +5,7 @@ export const experience = [
     period: "Diciembre 2025 – Actualidad",
     location: "Remoto",
     description:
-      "Desarrollo de features para DealerNode, un ERP automotriz utilizado por concesionarios, que reúne en una sola aplicación procesos que antes se gestionaban en hojas de Excel. Desarrollo del módulo de calendario de pagos para visualizar y gestionar los pagos de los clientes, y de componentes de UI en toda la plataforma (formularios, modales y tablas con filtrado y paginación). Integración con las APIs REST del backend mediante servicios HTTP tipados y patrón Mapper para la conversión DTO → dominio.",
+      "Desarrollo el frontend de un ERP para concesionarios: el CRM con mensajería en tiempo real, el calendario de cobros, los enlaces de pago y reembolsos, y el histórico de inventario. Integro las API REST con servicios HTTP tipados y un patrón Mapper (DTO → dominio).",
     stack: [
       "React 19",
       "TypeScript",
