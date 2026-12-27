@@ -1,10 +1,13 @@
-interface ExperienceItem {
+export interface TimelineEntry {
   role: string
   company: string
   period: string
   location: string
   summary: string
   achievements: string[]
+}
+
+interface ExperienceItem extends TimelineEntry {
   stack: string[]
 }
 
@@ -55,3 +58,16 @@ export const experience: ExperienceItem[] = [
     stack: [".NET", "C#", "PostgreSQL", "Modbus", "PROFINET", "S7", "MQTT"],
   },
 ]
+
+export const education: TimelineEntry = {
+  role: "Ingeniería en Automática",
+  company: "CUJAE",
+  period: "2025",
+  location: "La Habana, Cuba",
+  summary: "Ingeniería que une software, electrónica y control de procesos industriales.",
+  achievements: [
+    "Programación avanzada, microprocesadores, instrumentación y sistemas de automatización.",
+    "Tesis sobre un sistema MES en EMSI Farma, calificada con la nota máxima.",
+    "Índice académico de 4,51 sobre 5.",
+  ],
+}

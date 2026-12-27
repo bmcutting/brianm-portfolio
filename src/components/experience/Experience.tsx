@@ -1,6 +1,36 @@
 import { useScrollLine } from "../../hooks/useScrollLine"
 import { Reveal } from "../motion/Reveal"
-import { experience } from "./experienceData"
+import { education, experience, type TimelineEntry } from "./experienceData"
+
+const entryClass = "pb-11 pl-9 last:pb-0 md:pb-15 md:pl-11"
+const entryGrid = "grid gap-3 md:grid-cols-[18rem_1fr] md:gap-11"
+const entryBody = "leading-relaxed text-gray-600 dark:text-gray-300"
+
+const EntryHeading = ({ period, role, company, location }: TimelineEntry) => (
+  <div>
+    <p className="font-mono text-xs font-medium uppercase tracking-wider tabular-nums text-primaryInk dark:text-primaryDark">
+      {period}
+    </p>
+    <h3 className="mt-1 font-display text-xl font-semibold tracking-tight text-gray-900 dark:text-white">
+      {role}
+    </h3>
+    <p className="mt-0.5 font-display text-lg font-semibold text-primaryInk dark:text-primaryDark">
+      {company}
+    </p>
+    <p className="text-sm text-gray-500 dark:text-gray-400">{location}</p>
+  </div>
+)
+
+const EntrySummary = ({ summary, achievements }: TimelineEntry) => (
+  <>
+    <p className="max-w-[64ch]">{summary}</p>
+    <ul className="mt-2.5 max-w-[66ch] list-disc space-y-1.5 pl-4.5 marker:text-primary dark:marker:text-primaryDark">
+      {achievements.map((achievement) => (
+        <li key={achievement}>{achievement}</li>
+      ))}
+    </ul>
+  </>
+)
 
 export const Experience = () => {
   const listRef = useScrollLine<HTMLOListElement>()
@@ -15,38 +45,17 @@ export const Experience = () => {
         as="h2"
         className="section-title mb-12 text-center text-gray-900 dark:text-gray-200"
       >
-        Experiencia profesional
+        Experiencia y formación
       </Reveal>
 
       <ol ref={listRef} className="scroll-line mx-auto max-w-265">
         {experience.map((item) => (
-          <li
-            key={item.role + item.period}
-            className="pb-11 pl-9 last:pb-0 md:pb-15 md:pl-11"
-          >
-            <Reveal className="grid gap-3 md:grid-cols-[18rem_1fr] md:gap-11">
-              <div>
-                <p className="font-mono text-xs font-medium uppercase tracking-wider tabular-nums text-primaryInk dark:text-primaryDark">
-                  {item.period}
-                </p>
-                <h3 className="mt-1 font-display text-xl font-semibold tracking-tight text-gray-900 dark:text-white">
-                  {item.role}
-                </h3>
-                <p className="mt-0.5 font-display text-lg font-semibold text-primaryInk dark:text-primaryDark">
-                  {item.company}
-                </p>
-                <p className="text-sm text-gray-500 dark:text-gray-400">
-                  {item.location}
-                </p>
-              </div>
+          <li key={item.role + item.period} className={entryClass}>
+            <Reveal className={entryGrid}>
+              <EntryHeading {...item} />
 
-              <div className="leading-relaxed text-gray-600 dark:text-gray-300">
-                <p className="max-w-[64ch]">{item.summary}</p>
-                <ul className="mt-2.5 max-w-[66ch] list-disc space-y-1.5 pl-4.5 marker:text-primary dark:marker:text-primaryDark">
-                  {item.achievements.map((achievement) => (
-                    <li key={achievement}>{achievement}</li>
-                  ))}
-                </ul>
+              <div className={entryBody}>
+                <EntrySummary {...item} />
                 <ul className="mt-4 flex flex-wrap gap-2">
                   {item.stack.map((tech) => (
                     <li
@@ -61,6 +70,14 @@ export const Experience = () => {
             </Reveal>
           </li>
         ))}
+        <li className={entryClass}>
+          <Reveal className={entryGrid}>
+            <EntryHeading {...education} />
+            <div className={entryBody}>
+              <EntrySummary {...education} />
+            </div>
+          </Reveal>
+        </li>
       </ol>
     </section>
   )

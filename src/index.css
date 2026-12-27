@@ -103,46 +103,6 @@
   transform: none;
 }
 
-/* Cronologías: cada punto dibuja su tramo de línea y luego muestra su texto. */
-.timeline-item {
-  position: relative;
-  margin-inline-start: calc(var(--indent) + 2px);
-}
-.timeline-item::before {
-  content: "";
-  position: absolute;
-  inset-block: 0;
-  inset-inline-start: calc(-1 * var(--indent) - 2px);
-  width: 2px;
-  background: var(--color-gray-200);
-  transform: scaleY(0);
-  transform-origin: top;
-  transition: transform 0.5s ease-out;
-}
-.dark .timeline-item::before {
-  background: var(--color-gray-700);
-}
-.timeline-dot {
-  position: absolute;
-  top: var(--dot-top);
-  inset-inline-start: calc(-1 * var(--indent) - 11px);
-  transform: scale(0);
-  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
-}
-.timeline-content {
-  opacity: 0;
-  transform: translateY(14px);
-  transition:
-    opacity 0.45s ease-out 0.1s,
-    transform 0.45s cubic-bezier(0.22, 1, 0.36, 1) 0.1s;
-}
-.timeline-item[data-shown="true"]::before,
-.timeline-item[data-shown="true"] .timeline-dot,
-.timeline-item[data-shown="true"] .timeline-content {
-  opacity: 1;
-  transform: none;
-}
-
 /* Cronología que se rellena al bajar; useScrollLine pone --line-progress y data-reached. */
 .scroll-line {
   position: relative;
