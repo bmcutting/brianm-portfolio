@@ -6,7 +6,11 @@ import MesTesisDark from "../../assets/images/mesTesis-dark.webp"
 
 export const projects = [
   {
-    title: "DeviceChannel — Interfaz multiprotocolo",
+    title: "DeviceChannel",
+    subtitle: "Interfaz multiprotocolo",
+    stack: ["C#", ".NET 9", "NModbus", "MQTTnet"],
+    article:
+      "https://dev.to/bmcutting/una-interfaz-de-software-para-protocolos-industriales-15g9",
     description:
       "Componente abierto en C# que puedes integrar en tu aplicación para centralizar los datos de dispositivos con distintos protocolos. Ya funciona con Modbus TCP y MQTT, y sigue en desarrollo.",
     details:
@@ -19,7 +23,9 @@ export const projects = [
       "Diagrama: tu aplicación usa IDeviceChannel y, por debajo, se conectan Modbus TCP, MQTT o cualquier otro protocolo que añadas",
   },
   {
-    title: "DealerNode — ERP automotriz",
+    title: "DealerNode",
+    subtitle: "ERP automotriz",
+    stack: ["React 19", "TypeScript", "Tailwind CSS 4"],
     description:
       "Desarrollo frontend de features end-to-end sobre un ERP automotriz en React 19 y TypeScript.",
     details:
@@ -30,7 +36,9 @@ export const projects = [
     imageAlt: "Pantalla de inicio de DealerNode con datos de ejemplo",
   },
   {
-    title: "Comunicación y alarmas para un MES — Tesis de grado",
+    title: "Comunicación y alarmas para un MES",
+    subtitle: "Tesis de grado",
+    stack: [".NET", "C#", "Modbus TCP", "PROFINET", "MQTT"],
     description:
       "Módulo en .NET, desarrollado en EMSI Farma, que conecta un sistema de fabricación con equipos industriales y registra sus alarmas y eventos de auditoría.",
     details: [

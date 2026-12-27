@@ -27,10 +27,13 @@ export const ViewMore = ({ selectedProject, onClose }) => {
         <ProjectMedia project={selectedProject} className="w-full h-56 rounded-xl mb-5" />
         <h2
           id="project-dialog-title"
-          className="font-display text-3xl font-semibold tracking-tight mb-3"
+          className="font-display text-3xl font-semibold tracking-tight"
         >
           {selectedProject.title}
         </h2>
+        <p className="mt-1 mb-4 font-semibold text-primaryInk dark:text-primaryDark">
+          {selectedProject.subtitle}
+        </p>
         {Array.isArray(selectedProject.details) ? (
           <dl className="text-sm mb-6 space-y-3">
             {selectedProject.details.map(({ label, text }) => (
