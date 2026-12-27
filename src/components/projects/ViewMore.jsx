@@ -1,3 +1,5 @@
+import { ProjectMedia } from "./ProjectMedia"
+
 export const ViewMore = ({ selectedProject, onClose }) => {
   return (
     /* El fondo cierra al pulsar fuera; el teclado se cubre con Escape y el botón Cerrar. */
@@ -22,22 +24,25 @@ export const ViewMore = ({ selectedProject, onClose }) => {
         >
           ×
         </button>
-        <img
-          src={selectedProject.image}
-          alt={selectedProject.title}
-          loading="lazy"
-          decoding="async"
-          width="900"
-          height="600"
-          className="w-full h-56 object-cover rounded-xl mb-5"
-        />
+        <ProjectMedia project={selectedProject} className="w-full h-56 rounded-xl mb-5" />
         <h2
           id="project-dialog-title"
           className="font-display text-3xl font-semibold tracking-tight mb-3"
         >
           {selectedProject.title}
         </h2>
-        <p className="text-sm mb-6">{selectedProject.details}</p>
+        {Array.isArray(selectedProject.details) ? (
+          <dl className="text-sm mb-6 space-y-3">
+            {selectedProject.details.map(({ label, text }) => (
+              <div key={label}>
+                <dt className="font-semibold">{label}</dt>
+                <dd>{text}</dd>
+              </div>
+            ))}
+          </dl>
+        ) : (
+          <p className="text-sm mb-6">{selectedProject.details}</p>
+        )}
 
         <div className="flex flex-wrap gap-4">
           {selectedProject.github && (

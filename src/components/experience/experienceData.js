@@ -30,7 +30,7 @@ export const experience = [
     period: "Agosto 2024 – Julio 2025",
     location: "La Habana, Cuba",
     description:
-      "Desarrollo de la capa de borde de un sistema MES (Manufacturing Execution System) sobre arquitectura de microservicios edge-fog-cloud. Implementación de la comunicación con dispositivos industriales (Modbus TCP/RTU, PROFINET, S7 y MQTT) y del módulo de detección de alarmas y eventos en tiempo real.",
+      "Desarrollo de la capa de borde de un sistema MES (Manufacturing Execution System) sobre arquitectura de microservicios edge-fog-cloud. Implementación de la comunicación con dispositivos industriales (Modbus TCP/RTU, PROFINET, S7 y MQTT) y del módulo de detección de alarmas y eventos de auditoría.",
     stack: [".NET", "C#", "PostgreSQL", "Modbus", "PROFINET", "S7", "MQTT"],
   },
 ]

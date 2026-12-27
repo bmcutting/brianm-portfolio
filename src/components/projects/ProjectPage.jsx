@@ -1,6 +1,7 @@
 import { useCallback, useState } from "react"
 import { projects } from "./projects"
 import { ViewMore } from "./ViewMore"
+import { ProjectMedia } from "./ProjectMedia"
 import { Articles } from "./Articles"
 import { useModal } from "../../hooks/useModal"
 
@@ -22,15 +23,7 @@ export const ProjectPage = () => {
             key={project.title}
             className="max-w-sm w-full bg-gray-50 dark:bg-gray-800 rounded-2xl overflow-hidden shadow-lg hover:shadow-2xl transition-all duration-300 hover:-translate-y-1"
           >
-            <img
-              src={project.image}
-              alt={project.title}
-              loading="lazy"
-              decoding="async"
-              width="900"
-              height="600"
-              className="w-full h-48 object-cover"
-            />
+            <ProjectMedia project={project} className="w-full h-48" />
             <div className="p-6">
               <h3 className="font-display text-2xl font-semibold tracking-tight mb-3">
                 {project.title}
