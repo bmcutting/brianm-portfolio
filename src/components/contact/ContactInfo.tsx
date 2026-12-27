@@ -2,6 +2,8 @@ import type { ReactNode } from "react"
 import { FiArrowUpRight } from "react-icons/fi"
 import { CopyButton } from "./CopyButton"
 import { ShareButton } from "../share/ShareButton"
+import { useTranslation } from "../../hooks/useTranslation"
+import { CONTACT_TRANSLATIONS } from "./contact.translations"
 import { CONTACT_EMAIL } from "../../hooks/useContactForm"
 
 const CONTACT_PHONE = "+34659588759"
@@ -32,15 +34,15 @@ const ExternalLink = ({ href, children }: { href: string; children: ReactNode })
 )
 
 export const ContactInfo = () => {
+  const t = useTranslation(CONTACT_TRANSLATIONS)
+
   return (
     <div>
-      <h2 className="section-title leading-none mb-3">Contacto</h2>
-      <p className="max-w-sm text-gray-600 dark:text-gray-400">
-        Escríbeme por donde te resulte más cómodo o usa el formulario.
-      </p>
+      <h2 className="section-title leading-none mb-3">{t.title}</h2>
+      <p className="max-w-sm text-gray-600 dark:text-gray-400">{t.description}</p>
 
       <dl className="mt-8 border-b border-gray-200 dark:border-white/10">
-        <InfoRow label="Email">
+        <InfoRow label={t.email}>
           <div className="flex items-center justify-between gap-4">
             <a
               href={`mailto:${CONTACT_EMAIL}`}
@@ -48,10 +50,10 @@ export const ContactInfo = () => {
             >
               {CONTACT_EMAIL}
             </a>
-            <CopyButton text={CONTACT_EMAIL} label="email" />
+            <CopyButton text={CONTACT_EMAIL} label={t.email.toLowerCase()} />
           </div>
         </InfoRow>
-        <InfoRow label="Teléfono">
+        <InfoRow label={t.phone}>
           <div className="flex items-center justify-between gap-4">
             <a
               href={`tel:${CONTACT_PHONE}`}
@@ -59,25 +61,26 @@ export const ContactInfo = () => {
             >
               {CONTACT_PHONE_DISPLAY}
             </a>
-            <CopyButton text={CONTACT_PHONE} label="teléfono" />
+            <CopyButton text={CONTACT_PHONE} label={t.phone.toLowerCase()} />
           </div>
         </InfoRow>
         <InfoRow label="LinkedIn">
           <ExternalLink href="https://www.linkedin.com/in/brian-michel-morales-cutting">
-            Ver perfil<span className="sr-only"> de LinkedIn</span>
+            {t.viewProfile}
+            <span className="sr-only"> {t.ofLinkedIn}</span>
           </ExternalLink>
         </InfoRow>
         <InfoRow label="GitHub">
           <ExternalLink href="https://github.com/bmcutting">@bmcutting</ExternalLink>
         </InfoRow>
-        <InfoRow label="Ubicación">Tarragona, España</InfoRow>
-        <InfoRow label="Estado">
+        <InfoRow label={t.location}>{t.locationValue}</InfoRow>
+        <InfoRow label={t.status}>
           <span className="flex items-center gap-2.5">
             <span
               aria-hidden="true"
               className="size-2 shrink-0 rounded-full bg-primary dark:bg-primaryDark"
             />
-            Abierto a empleo y proyectos
+            {t.statusValue}
           </span>
         </InfoRow>
       </dl>

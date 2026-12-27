@@ -4,9 +4,13 @@ import { ViewMore } from "./ViewMore"
 import { ProjectRow } from "./ProjectRow"
 import { Articles } from "./Articles"
 import { useModal } from "../../hooks/useModal"
+import { useTranslation } from "../../hooks/useTranslation"
+import { translate } from "../../i18n/translation"
+import { PROJECTS_TRANSLATIONS } from "./projects.translations"
 import { Reveal } from "../motion/Reveal"
 
 export const ProjectPage = () => {
+  const t = useTranslation(PROJECTS_TRANSLATIONS)
   const [selectedProject, setSelectedProject] = useState<Project | null>(null)
   const closeProject = useCallback(() => setSelectedProject(null), [])
   useModal(selectedProject !== null, closeProject)
@@ -18,11 +22,15 @@ export const ProjectPage = () => {
       data-section="projects"
     >
       <Reveal as="h2" className="section-title text-center mb-12">
-        Mis Proyectos
+        {t.title}
       </Reveal>
       <div className="mx-auto mb-24 grid max-w-6xl gap-14 lg:gap-22">
         {projects.map((project) => (
-          <ProjectRow key={project.title} project={project} onOpen={setSelectedProject} />
+          <ProjectRow
+            key={translate(project.title)}
+            project={project}
+            onOpen={setSelectedProject}
+          />
         ))}
       </div>
 

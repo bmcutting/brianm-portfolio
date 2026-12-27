@@ -1,6 +1,9 @@
 import { useEffect, useRef, useState } from "react"
 import { FiMenu, FiX } from "react-icons/fi"
 import { sections } from "./menu"
+import { useTranslation } from "../../hooks/useTranslation"
+import { translate } from "../../i18n/translation"
+import { HEADER_TRANSLATIONS } from "./header.translations"
 
 interface MobileMenuProps {
   activeSection: string
@@ -8,6 +11,7 @@ interface MobileMenuProps {
 }
 
 export const MobileMenu = ({ activeSection, onNavigate }: MobileMenuProps) => {
+  const t = useTranslation(HEADER_TRANSLATIONS)
   const [open, setOpen] = useState(false)
   const containerRef = useRef<HTMLDivElement>(null)
   const buttonRef = useRef<HTMLButtonElement>(null)
@@ -43,7 +47,7 @@ export const MobileMenu = ({ activeSection, onNavigate }: MobileMenuProps) => {
         ref={buttonRef}
         type="button"
         onClick={() => setOpen((prev) => !prev)}
-        aria-label={open ? "Cerrar menú" : "Abrir menú"}
+        aria-label={open ? t.closeMenu : t.openMenu}
         aria-expanded={open}
         aria-controls="mobile-menu"
         className="flex items-center justify-center p-2 rounded-2xl bg-white dark:bg-gray-800 text-gray-800 dark:text-gray-200 transition-colors duration-300"
@@ -54,7 +58,7 @@ export const MobileMenu = ({ activeSection, onNavigate }: MobileMenuProps) => {
       {open && (
         <nav
           id="mobile-menu"
-          aria-label="Navegación principal"
+          aria-label={t.navigation}
           className="absolute right-0 mt-2 w-56 p-2 flex flex-col gap-1 bg-white/90 dark:bg-gray-900/90 backdrop-blur-lg rounded-xl shadow-lg text-sm font-medium text-black/80 dark:text-white/70"
         >
           {sections.map(({ id, label }) => (
@@ -66,7 +70,7 @@ export const MobileMenu = ({ activeSection, onNavigate }: MobileMenuProps) => {
                 activeSection === id ? "text-black dark:text-white font-semibold" : ""
               }`}
             >
-              {label}
+              {translate(label)}
             </button>
           ))}
         </nav>

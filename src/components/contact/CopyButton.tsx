@@ -1,6 +1,11 @@
 import { useEffect, useState } from "react"
+import { useTranslation } from "../../hooks/useTranslation"
 
 export const CopyButton = ({ text, label }: { text: string; label: string }) => {
+  const t = useTranslation({
+    copy: { es: "Copiar", en: "Copy" },
+    copied: { es: "Copiado", en: "Copied" },
+  })
   const [copied, setCopied] = useState(false)
 
   useEffect(() => {
@@ -25,11 +30,11 @@ export const CopyButton = ({ text, label }: { text: string; label: string }) => 
         onClick={handleCopy}
         className="shrink-0 cursor-pointer rounded-md border border-gray-300 dark:border-white/20 px-2.5 py-1 text-xs font-semibold text-gray-600 dark:text-gray-400 hover:border-primaryInk hover:text-gray-900 dark:hover:border-primaryDark dark:hover:text-gray-100 transition-colors"
       >
-        {copied ? "Copiado" : "Copiar"}
+        {copied ? t.copied : t.copy}
         <span className="sr-only"> {label}</span>
       </button>
       <span className="sr-only" aria-live="polite">
-        {copied ? `${label} copiado` : ""}
+        {copied ? `${label} ${t.copied.toLowerCase()}` : ""}
       </span>
     </>
   )

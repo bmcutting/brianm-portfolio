@@ -1,4 +1,5 @@
 import type { IconType } from "react-icons"
+import type { Translatable } from "../../i18n/translation"
 import { DiVisualstudio } from "react-icons/di"
 import { LuCable, LuDatabase, LuFlaskConical, LuLayers, LuNetwork } from "react-icons/lu"
 import {
@@ -26,7 +27,7 @@ export const mainHabilities: { img: string; label: string }[] = [
 ]
 
 // Las que no tienen logo propio en react-icons llevan un símbolo genérico
-export const otherHabilities: { icon: IconType; label: string }[] = [
+export const otherHabilities: { icon: IconType; label: Translatable }[] = [
   { icon: SiJavascript, label: "JavaScript" },
   { icon: SiTailwindcss, label: "Tailwind CSS" },
   { icon: SiHtml5, label: "HTML" },
@@ -34,7 +35,7 @@ export const otherHabilities: { icon: IconType; label: string }[] = [
   { icon: SiVite, label: "Vite" },
   { icon: LuDatabase, label: "Entity Framework Core" },
   { icon: LuFlaskConical, label: "xUnit" },
-  { icon: LuLayers, label: "CQRS y DDD" },
+  { icon: LuLayers, label: { es: "CQRS y DDD", en: "CQRS & DDD" } },
   { icon: LuCable, label: "Modbus TCP" },
   { icon: LuNetwork, label: "PROFINET" },
   { icon: SiMqtt, label: "MQTT" },

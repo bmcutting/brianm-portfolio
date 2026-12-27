@@ -19,14 +19,6 @@
   --font-display: "Space Grotesk Variable", ui-sans-serif, system-ui, sans-serif;
   --font-sans: "Inter Variable", ui-sans-serif, system-ui, sans-serif;
   --font-mono: "JetBrains Mono Variable", ui-monospace, monospace;
-
-  /* Como animate-pulse, pero sin bajar tanto la opacidad: el texto sigue siendo legible. */
-  --animate-soft-pulse: soft-pulse 2s ease-in-out infinite;
-  @keyframes soft-pulse {
-    50% {
-      opacity: 0.78;
-    }
-  }
 }
 
 @layer base {

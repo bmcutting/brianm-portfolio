@@ -3,6 +3,8 @@ import {
   useContactForm,
   type FieldName,
 } from "../../hooks/useContactForm"
+import { useTranslation } from "../../hooks/useTranslation"
+import { CONTACT_FORM_TRANSLATIONS } from "./contact-form.translations"
 
 const labelClassName =
   "font-mono text-xs uppercase tracking-wider font-medium text-gray-600 dark:text-gray-400"
@@ -19,6 +21,7 @@ const FieldError = ({ id, message }: { id: string; message?: string }) => (
 )
 
 export const ContactForm = () => {
+  const t = useTranslation(CONTACT_FORM_TRANSLATIONS)
   const {
     formData,
     errors,
@@ -48,9 +51,9 @@ export const ContactForm = () => {
         id="contact-form-title"
         className="font-display text-2xl sm:text-3xl font-semibold tracking-tight mb-2"
       >
-        Envíame un mensaje
+        {t.title}
       </h3>
-      <p className="mb-8 text-gray-600 dark:text-gray-400">Te respondo por email.</p>
+      <p className="mb-8 text-gray-600 dark:text-gray-400">{t.description}</p>
       <form
         ref={formRef}
         onSubmit={handleSubmit}
@@ -59,7 +62,7 @@ export const ContactForm = () => {
         className="grid content-start gap-3"
       >
         <div className="absolute left-[-9999px]" aria-hidden="true">
-          <label htmlFor="website">No rellenar</label>
+          <label htmlFor="website">{t.honeypot}</label>
           <input
             type="text"
             id="website"
@@ -71,7 +74,7 @@ export const ContactForm = () => {
 
         <div className="grid gap-1.5">
           <label htmlFor="user_name" className={labelClassName}>
-            Nombre
+            {t.name}
           </label>
           <input
             type="text"
@@ -85,7 +88,7 @@ export const ContactForm = () => {
 
         <div className="grid gap-1.5">
           <label htmlFor="user_email" className={labelClassName}>
-            Email
+            {t.email}
           </label>
           <input
             type="email"
@@ -100,7 +103,7 @@ export const ContactForm = () => {
         <div className="grid gap-1.5">
           <div className="flex items-baseline justify-between gap-3">
             <label htmlFor="message" className={labelClassName}>
-              Mensaje
+              {t.message}
             </label>
             <span className="text-xs tabular-nums text-gray-500 dark:text-gray-400">
               {formData.message.length} / {MESSAGE_MAX_LENGTH}
@@ -109,7 +112,7 @@ export const ContactForm = () => {
           <textarea
             rows={4}
             maxLength={MESSAGE_MAX_LENGTH}
-            placeholder="Cuéntame sobre el puesto o el proyecto"
+            placeholder={t.placeholder}
             className={`${inputClassName} resize-y`}
             {...fieldProps("message")}
           />
@@ -122,10 +125,10 @@ export const ContactForm = () => {
           className="w-full cursor-pointer rounded-lg bg-primary dark:bg-primaryDark px-6 py-3 font-semibold text-gray-950 dark:text-backgroundDark transition hover:brightness-95 disabled:cursor-progress disabled:opacity-60 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primaryInk dark:focus-visible:outline-primaryDark"
         >
           {status === "sending" ? (
-            "Enviando…"
+            t.sending
           ) : (
             <>
-              Enviar mensaje <span aria-hidden="true">→</span>
+              {t.submit} <span aria-hidden="true">→</span>
             </>
           )}
         </button>
@@ -133,7 +136,7 @@ export const ContactForm = () => {
         <div role="status" aria-live="polite">
           {status === "sent" && (
             <p className="border-l-[3px] border-primary dark:border-primaryDark pl-3 text-gray-900 dark:text-gray-100">
-              Mensaje enviado. Te responderé a {sentTo}.
+              {t.sent} {sentTo}.
             </p>
           )}
           {status === "error" && (

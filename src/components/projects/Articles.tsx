@@ -1,9 +1,15 @@
 import { FaDev } from "react-icons/fa"
 import { articles } from "./articlesData"
+import { useTranslation } from "../../hooks/useTranslation"
+import { translate } from "../../i18n/translation"
 import { Reveal } from "../motion/Reveal"
 import { useShownOnScroll } from "../../hooks/useShownOnScroll"
 
 export const Articles = () => {
+  const t = useTranslation({
+    title: { es: "Artículos", en: "Articles" },
+    readOnDev: { es: "Leer en dev.to", en: "Read on dev.to (in Spanish)" },
+  })
   const [listRef, shown] = useShownOnScroll<HTMLUListElement>()
 
   return (
@@ -12,7 +18,7 @@ export const Articles = () => {
         as="h3"
         className="font-display text-3xl font-semibold tracking-tight text-center mb-8"
       >
-        Artículos
+        {t.title}
       </Reveal>
       <ul ref={listRef} data-shown={shown} className="cascade flex flex-col gap-6">
         {articles.map((article, index) => (
@@ -26,14 +32,14 @@ export const Articles = () => {
               <FaDev className="text-6xl shrink-0" aria-hidden="true" />
               <div>
                 <h4 className="font-display text-lg font-semibold tracking-tight mb-1">
-                  {article.title}
+                  {translate(article.title)}
                 </h4>
                 <p className="text-sm text-gray-600 dark:text-gray-300">
-                  {article.description}
+                  {translate(article.description)}
                 </p>
               </div>
               <span className="sm:ml-auto shrink-0 text-sm font-medium text-blue-600 dark:text-blue-400">
-                Leer en dev.to →
+                {t.readOnDev} →
               </span>
             </a>
           </li>

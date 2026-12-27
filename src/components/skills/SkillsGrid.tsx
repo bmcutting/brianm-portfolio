@@ -1,7 +1,12 @@
 import { mainHabilities, otherHabilities } from "./habilities"
+import { useTranslation } from "../../hooks/useTranslation"
+import { translate } from "../../i18n/translation"
 import { useShownOnScroll } from "../../hooks/useShownOnScroll"
 
 export const SkillsGrid = () => {
+  const t = useTranslation({
+    alsoWorkWith: { es: "También trabajo con", en: "I also work with" },
+  })
   const [mainRef, mainShown] = useShownOnScroll<HTMLUListElement>()
   const [otherRef, otherShown] = useShownOnScroll<HTMLUListElement>()
 
@@ -30,7 +35,7 @@ export const SkillsGrid = () => {
         ))}
       </ul>
       <p className="mt-9 mb-4 text-center text-gray-600 dark:text-gray-300">
-        También trabajo con
+        {t.alsoWorkWith}
       </p>
       <ul
         ref={otherRef}
@@ -39,7 +44,7 @@ export const SkillsGrid = () => {
       >
         {otherHabilities.map(({ icon: Icon, label }, index) => (
           <li
-            key={label}
+            key={translate(label)}
             style={{ "--i": index }}
             className="flex items-center gap-2 rounded-lg border border-gray-200 px-3 py-1.5 font-medium text-gray-900 dark:border-gray-700 dark:text-gray-100"
           >
@@ -47,7 +52,7 @@ export const SkillsGrid = () => {
               aria-hidden="true"
               className="size-4.5 shrink-0 text-primaryInk dark:text-primaryDark"
             />
-            {label}
+            {translate(label)}
           </li>
         ))}
       </ul>

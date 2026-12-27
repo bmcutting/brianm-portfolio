@@ -1,7 +1,11 @@
 import Brian from "../../assets/images/BrianPic.webp"
 import { FaFileDownload, FaGithub, FaLinkedinIn } from "react-icons/fa"
+import { useTranslation } from "../../hooks/useTranslation"
+import { INTRO_TRANSLATIONS } from "./intro.translations"
 
 export const Intro = () => {
+  const t = useTranslation(INTRO_TRANSLATIONS)
+
   return (
     <section
       className="min-h-screen w-full grid lg:grid-cols-2 grid-cols-1 pt-[6vh] md:pt-[10vh] px-4 sm:px-6 lg:px-8
@@ -13,7 +17,7 @@ export const Intro = () => {
         <div className="max-w-2xl mx-auto lg:ml-5 text-center lg:text-left">
           <h1 className="font-display mb-4 md:mb-6">
             <span className="block text-xl sm:text-2xl md:text-3xl font-medium tracking-tight text-gray-600 dark:text-gray-400">
-              Hola, mi nombre es
+              {t.greeting}
             </span>{" "}
             <span className="inline-block mt-2 pb-1 border-b-2 text-5xl sm:text-6xl md:text-7xl font-bold tracking-tighter leading-none text-primary dark:text-primaryDark">
               Brian Michel
@@ -23,24 +27,10 @@ export const Intro = () => {
             className="flex items-center justify-center lg:justify-start gap-3 mb-4 md:mb-6 font-mono text-sm sm:text-base font-medium uppercase tracking-[0.18em]
             before:h-0.5 before:w-7 before:bg-primary dark:before:bg-primaryDark"
           >
-            Desarrollador Fullstack
+            {t.role}
           </p>
           <p className="max-w-[60ch] mx-auto lg:mx-0 text-base sm:text-lg md:text-xl leading-relaxed text-gray-600 dark:text-gray-400">
-            Ingeniero en Automática con perfil híbrido entre automatización industrial y
-            desarrollo fullstack. Backend con{" "}
-            <strong className="text-[#7c5cff] animate-soft-pulse drop-shadow-md">
-              .NET (C#)
-            </strong>{" "}
-            y PostgreSQL, frontend con{" "}
-            <strong className="text-[#087ea4] dark:text-[#61dafb] animate-soft-pulse drop-shadow-md">
-              React
-            </strong>{" "}
-            y{" "}
-            <strong className="text-[#3178c6] animate-soft-pulse drop-shadow-md">
-              TypeScript
-            </strong>
-            , e integración de dispositivos industriales mediante Modbus, PROFINET, S7 y
-            MQTT.
+            {t.summary}
           </p>
         </div>
       </div>
@@ -66,7 +56,7 @@ export const Intro = () => {
             className="inline-flex items-center gap-2 rounded-lg bg-primary dark:bg-primaryDark px-5 py-2.5 font-semibold text-gray-950 dark:text-backgroundDark transition hover:brightness-95 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primaryInk dark:focus-visible:outline-primaryDark"
           >
             <FaFileDownload aria-hidden="true" />
-            Descargar CV
+            {t.downloadCv}
           </a>
           <a
             href="https://github.com/bmcutting"

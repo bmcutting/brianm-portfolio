@@ -1,5 +1,8 @@
 import { useEffect, useRef, type ReactNode } from "react"
 import { FiArrowUpRight, FiX } from "react-icons/fi"
+import { useTranslation } from "../../hooks/useTranslation"
+import { translate } from "../../i18n/translation"
+import { PROJECTS_TRANSLATIONS } from "./projects.translations"
 import type { Project } from "./projects"
 
 const ModalLink = ({ href, children }: { href: string; children: ReactNode }) => (
@@ -20,6 +23,7 @@ interface ViewMoreProps {
 }
 
 export const ViewMore = ({ selectedProject, onClose }: ViewMoreProps) => {
+  const t = useTranslation(PROJECTS_TRANSLATIONS)
   const { title, subtitle, details, github, article, deploy } = selectedProject
   const closeRef = useRef<HTMLButtonElement>(null)
 
@@ -53,17 +57,17 @@ export const ViewMore = ({ selectedProject, onClose }: ViewMoreProps) => {
               id="project-dialog-title"
               className="font-display text-2xl font-semibold tracking-tight sm:text-3xl"
             >
-              {title}
+              {translate(title)}
             </h2>
             <p className="mt-1 font-semibold text-primaryInk dark:text-primaryDark">
-              {subtitle}
+              {translate(subtitle)}
             </p>
           </div>
           <button
             ref={closeRef}
             type="button"
             onClick={onClose}
-            aria-label="Cerrar"
+            aria-label={t.close}
             className="-mr-2 shrink-0 cursor-pointer rounded-lg p-2 text-gray-600 transition-colors hover:bg-gray-100 hover:text-gray-900 focus-visible:outline-2 focus-visible:outline-primaryInk dark:text-gray-300 dark:hover:bg-white/10 dark:hover:text-white dark:focus-visible:outline-primaryDark"
           >
             <FiX aria-hidden="true" className="text-2xl" />
@@ -72,14 +76,19 @@ export const ViewMore = ({ selectedProject, onClose }: ViewMoreProps) => {
 
         <dl className="grid gap-6 overflow-y-auto overscroll-contain px-6 py-6 sm:px-8 sm:py-8">
           {details.map(({ label, text, items }) => (
-            <div key={label} className="grid gap-1.5 sm:grid-cols-[8.5rem_1fr] sm:gap-6">
-              <dt className="font-display text-lg font-semibold leading-7">{label}</dt>
+            <div
+              key={translate(label)}
+              className="grid gap-1.5 sm:grid-cols-[8.5rem_1fr] sm:gap-6"
+            >
+              <dt className="font-display text-lg font-semibold leading-7">
+                {translate(label)}
+              </dt>
               <dd className="leading-7 text-gray-700 dark:text-gray-300">
-                {text}
+                {text && translate(text)}
                 {items && (
                   <ul className="list-disc space-y-1 pl-5 marker:text-primary dark:marker:text-primaryDark">
                     {items.map((item) => (
-                      <li key={item}>{item}</li>
+                      <li key={translate(item)}>{translate(item)}</li>
                     ))}
                   </ul>
                 )}
@@ -90,9 +99,9 @@ export const ViewMore = ({ selectedProject, onClose }: ViewMoreProps) => {
 
         {(github || article || deploy) && (
           <footer className="flex flex-wrap gap-x-6 gap-y-2 border-t border-gray-200 px-6 py-4 dark:border-white/10 sm:px-8">
-            {github && <ModalLink href={github}>Ver código en GitHub</ModalLink>}
-            {article && <ModalLink href={article}>Leer el artículo</ModalLink>}
-            {deploy && <ModalLink href={deploy}>Visitar la web</ModalLink>}
+            {github && <ModalLink href={github}>{t.viewCode}</ModalLink>}
+            {article && <ModalLink href={article}>{t.readArticle}</ModalLink>}
+            {deploy && <ModalLink href={deploy}>{t.visitWeb}</ModalLink>}
           </footer>
         )}
       </div>

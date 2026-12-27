@@ -1,3 +1,4 @@
+import { translate } from "../../i18n/translation"
 import type { Project } from "./projects"
 
 interface PictureProps {
@@ -26,14 +27,19 @@ interface ProjectMediaProps {
 // Si el proyecto tiene imagen para el tema oscuro, se muestra la que toque según el tema.
 export const ProjectMedia = ({ project, className }: ProjectMediaProps) => {
   const { image, imageDark, imageAlt, title } = project
-  const alt = imageAlt ?? title
+  const alt = translate(imageAlt ?? title)
 
-  if (!imageDark) return <Picture src={image} alt={alt} className={className} />
+  if (!imageDark)
+    return <Picture src={translate(image)} alt={alt} className={className} />
 
   return (
     <>
-      <Picture src={image} alt={alt} className={`dark:hidden ${className}`} />
-      <Picture src={imageDark} alt={alt} className={`hidden dark:block ${className}`} />
+      <Picture src={translate(image)} alt={alt} className={`dark:hidden ${className}`} />
+      <Picture
+        src={translate(imageDark)}
+        alt={alt}
+        className={`hidden dark:block ${className}`}
+      />
     </>
   )
 }

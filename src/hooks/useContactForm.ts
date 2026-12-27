@@ -6,6 +6,8 @@ import {
   type FormEvent,
 } from "react"
 import emailjs from "@emailjs/browser"
+import { CONTACT_FORM_ERRORS } from "../components/contact/contact-form.translations"
+import { translate } from "../i18n/translation"
 
 const SERVICE_ID = import.meta.env.VITE_EMAILJS_SERVICE_ID
 const TEMPLATE_ID = import.meta.env.VITE_EMAILJS_TEMPLATE_ID
@@ -40,16 +42,16 @@ const validateField = (name: FieldName, rawValue: string): string => {
   const value = rawValue.trim()
   switch (name) {
     case "user_name":
-      if (!value) return "Escribe tu nombre."
-      if (value.length < 2) return "El nombre es demasiado corto."
+      if (!value) return translate(CONTACT_FORM_ERRORS.nameRequired)
+      if (value.length < 2) return translate(CONTACT_FORM_ERRORS.nameTooShort)
       return ""
     case "user_email":
-      if (!value) return "Escribe tu email para poder responderte."
-      if (!EMAIL_PATTERN.test(value)) return "Revisa el email: parece incompleto."
+      if (!value) return translate(CONTACT_FORM_ERRORS.emailRequired)
+      if (!EMAIL_PATTERN.test(value)) return translate(CONTACT_FORM_ERRORS.emailInvalid)
       return ""
     case "message":
-      if (!value) return "Escribe tu mensaje."
-      if (value.length < 10) return "Cuéntame un poco más (mín. 10 caracteres)."
+      if (!value) return translate(CONTACT_FORM_ERRORS.messageRequired)
+      if (value.length < 10) return translate(CONTACT_FORM_ERRORS.messageTooShort)
       return ""
     default:
       return ""
@@ -107,7 +109,7 @@ export const useContactForm = () => {
     }
 
     if (!SERVICE_ID || !TEMPLATE_ID || !PUBLIC_KEY) {
-      setSubmitError(`El formulario no está configurado. Escríbeme a ${CONTACT_EMAIL}.`)
+      setSubmitError(`${translate(CONTACT_FORM_ERRORS.notConfigured)} ${CONTACT_EMAIL}.`)
       setStatus("error")
       return
     }
@@ -137,9 +139,7 @@ export const useContactForm = () => {
           setStatus("sent")
         },
         () => {
-          setSubmitError(
-            `No se pudo enviar el mensaje. Escríbeme directamente a ${CONTACT_EMAIL}.`
-          )
+          setSubmitError(`${translate(CONTACT_FORM_ERRORS.failed)} ${CONTACT_EMAIL}.`)
           setStatus("error")
         }
       )
