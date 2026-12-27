@@ -4,6 +4,7 @@ import Web from "../../assets/images/responsiveWeb.webp"
 import FrontEnd from "../../assets/images/frontEnd.webp"
 import B1English from "../../assets/images/b1English.webp"
 import AprendeSQL from "../../assets/images/aprendeSQL.webp"
+import Claude101 from "../../assets/images/claude101.webp"
 
 export const certifications = [
   {
@@ -59,5 +60,14 @@ export const certifications = [
     category: "Backend",
     img: AprendeSQL,
     link: "https://certificados.midudev.com/8b81e76d-6d2b-4544-b93e-de947f6b80e6.pdf",
+  },
+  {
+    id: 7,
+    title: "Claude 101",
+    issuer: "Anthropic",
+    date: "2026",
+    category: "IA",
+    img: Claude101,
+    link: "https://academy.claude.com/verify/69905b70058fc16ce585cb08a92d86da",
   },
 ]

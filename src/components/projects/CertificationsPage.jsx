@@ -1,13 +1,7 @@
 import { useCallback, useState } from "react"
-import { FiExternalLink } from "react-icons/fi"
+import { FiArrowUpRight } from "react-icons/fi"
 import { certifications } from "./certifications"
 import { useModal } from "../../hooks/useModal"
-
-const categoryStyles = {
-  Frontend: "bg-blue-100 text-blue-700 dark:bg-blue-900/50 dark:text-blue-300",
-  Backend: "bg-violet-100 text-violet-700 dark:bg-violet-900/50 dark:text-violet-300",
-  Idioma: "bg-emerald-100 text-emerald-700 dark:bg-emerald-900/50 dark:text-emerald-300",
-}
 
 export const CertificationsPage = () => {
   const [zoomed, setZoomed] = useState(null)
@@ -20,68 +14,49 @@ export const CertificationsPage = () => {
       data-section="certifications"
       className="bg-white dark:bg-backgroundDark text-black dark:text-white px-6 py-20"
     >
-      <h2 className="section-title text-center mb-12">Mis Certificaciones</h2>
+      <h2 className="section-title text-center mb-12">Certificaciones</h2>
 
-      <div className="grid gap-8 sm:grid-cols-1 md:grid-cols-2 lg:grid-cols-3 place-items-stretch max-w-6xl mx-auto">
+      <ul className="mx-auto grid max-w-6xl gap-4 md:grid-cols-2">
         {certifications.map((certification) => (
-          <div
+          <li
             key={certification.id}
-            role="button"
-            tabIndex={0}
-            aria-label={`Ampliar certificación ${certification.title}`}
-            onClick={() => setZoomed(certification)}
-            onKeyDown={(e) => {
-              if (e.key === "Enter" || e.key === " ") {
-                e.preventDefault()
-                setZoomed(certification)
-              }
-            }}
-            className="group flex flex-col cursor-pointer bg-gray-50 dark:bg-gray-800 rounded-2xl overflow-hidden shadow-lg hover:shadow-2xl transition-all duration-300 hover:-translate-y-2 focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:ring-offset-2"
+            className="grid grid-cols-[7.5rem_1fr] overflow-hidden rounded-2xl border border-gray-200 bg-gray-50 dark:border-gray-700 dark:bg-gray-800"
           >
-            <div className="flex items-center justify-center bg-white dark:bg-gray-900 h-44 p-2 border-b border-gray-100 dark:border-gray-700">
+            <button
+              type="button"
+              onClick={() => setZoomed(certification)}
+              aria-label={`Ampliar certificación ${certification.title}`}
+              className="flex min-h-24 cursor-zoom-in items-center bg-white p-1.5 focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-primaryInk"
+            >
               <img
                 src={certification.img}
-                alt={`Certificación ${certification.title} — ${certification.issuer}`}
+                alt=""
                 loading="lazy"
                 decoding="async"
                 width="900"
                 height="600"
-                className="w-full h-full object-contain group-hover:scale-105 transition-transform duration-300"
+                className="h-auto max-h-28 w-full object-contain transition-transform duration-300 hover:scale-105"
               />
-            </div>
-
-            <div className="flex flex-col flex-1 p-6">
-              <span
-                className={`self-start text-xs font-semibold px-2.5 py-1 rounded-full mb-3 ${
-                  categoryStyles[certification.category] ??
-                  "bg-gray-100 text-gray-700 dark:bg-gray-700 dark:text-gray-300"
-                }`}
-              >
-                {certification.category}
-              </span>
-
-              <h3 className="font-display text-lg font-semibold tracking-tight text-gray-900 dark:text-white leading-snug">
-                {certification.title}
-              </h3>
-
-              <p className="text-sm text-gray-500 dark:text-gray-400 mt-1">
+            </button>
+            <div className="self-center px-4 py-3.5 leading-snug">
+              <h3 className="font-semibold">{certification.title}</h3>
+              <p className="mt-1 mb-1.5 text-sm text-gray-600 dark:text-gray-300">
                 {certification.issuer} · {certification.date}
               </p>
-
               <a
                 href={certification.link}
                 target="_blank"
                 rel="noopener noreferrer"
-                onClick={(e) => e.stopPropagation()}
-                className="inline-flex items-center self-start gap-1.5 text-sm font-medium text-blue-600 dark:text-blue-400 mt-4 hover:gap-2.5 hover:underline transition-all"
+                className="inline-flex items-center gap-1 text-sm font-semibold text-primaryInk underline-offset-4 hover:underline dark:text-primaryDark"
               >
-                Ver certificación
-                <FiExternalLink className="text-base" />
+                Ver certificado
+                <span className="sr-only"> de {certification.title}</span>
+                <FiArrowUpRight aria-hidden="true" />
               </a>
             </div>
-          </div>
+          </li>
         ))}
-      </div>
+      </ul>
 
       {zoomed && (
         /* El overlay cierra al pulsar fuera; el teclado se cubre con Escape y el botón Cerrar. */
