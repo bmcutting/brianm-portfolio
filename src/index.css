@@ -143,6 +143,64 @@
   transform: none;
 }
 
+/* Cronología que se rellena al bajar; useScrollLine pone --line-progress y data-reached. */
+.scroll-line {
+  position: relative;
+}
+.scroll-line::before,
+.scroll-line::after {
+  content: "";
+  position: absolute;
+  inset-block: 8px 0;
+  inset-inline-start: 9px;
+  width: 2px;
+  background: var(--color-gray-200);
+}
+.scroll-line::after {
+  background: var(--color-primary);
+  transform: scaleY(var(--line-progress, 0));
+  transform-origin: top;
+}
+.scroll-line > li {
+  position: relative;
+}
+.scroll-line > li::before {
+  content: "";
+  position: absolute;
+  z-index: 1;
+  top: 0;
+  inset-inline-start: 0;
+  width: 20px;
+  height: 20px;
+  border: 3px solid var(--color-gray-200);
+  border-radius: 50%;
+  background: var(--color-background);
+  transition:
+    background-color 0.3s,
+    border-color 0.3s,
+    box-shadow 0.3s;
+}
+.scroll-line > li[data-reached]::before {
+  border-color: var(--color-background);
+  background: var(--color-primary);
+  box-shadow: 0 0 0 2px var(--color-primary);
+}
+.dark .scroll-line::before {
+  background: var(--color-gray-700);
+}
+.dark .scroll-line::after {
+  background: var(--color-primaryDark);
+}
+.dark .scroll-line > li::before {
+  border-color: var(--color-gray-700);
+  background: var(--color-backgroundDark);
+}
+.dark .scroll-line > li[data-reached]::before {
+  border-color: var(--color-backgroundDark);
+  background: var(--color-primaryDark);
+  box-shadow: 0 0 0 2px var(--color-primaryDark);
+}
+
 /* Los elementos entran uno tras otro. Cada <li> define su posición en --i. */
 .cascade > li {
   opacity: 0;

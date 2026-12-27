@@ -3,7 +3,8 @@ interface ExperienceItem {
   company: string
   period: string
   location: string
-  description: string
+  summary: string
+  achievements: string[]
   stack: string[]
 }
 
@@ -11,10 +12,14 @@ export const experience: ExperienceItem[] = [
   {
     role: "Desarrollador Frontend",
     company: "DealerNode",
-    period: "Diciembre 2025 – Actualidad",
+    period: "Dic 2025 – Actualidad",
     location: "Remoto",
-    description:
-      "Desarrollo el frontend de un ERP para concesionarios: el CRM con mensajería en tiempo real, el calendario de cobros, los enlaces de pago y reembolsos, y el histórico de inventario. Integro las API REST con servicios HTTP tipados y un patrón Mapper (DTO → dominio).",
+    summary: "ERP en producción que usan entre 10 y 20 concesionarios.",
+    achievements: [
+      "Desarrollé gran parte del CRM, con mensajería en tiempo real.",
+      "Pasé los cobros de Excel al ERP con un calendario, y añadí enlaces de pago y reembolsos.",
+      "Añadí el histórico de inventario y más de 100 archivos de pruebas.",
+    ],
     stack: [
       "React 19",
       "TypeScript",
@@ -26,20 +31,27 @@ export const experience: ExperienceItem[] = [
   },
   {
     role: "Desarrollador Backend .NET",
-    company: "",
-    period: "Octubre 2025 – Diciembre 2025",
+    company: "App de paquetería",
+    period: "Oct 2025 – Dic 2025",
     location: "La Habana, Cuba",
-    description:
-      "Desarrollo de funcionalidades para la API REST de una aplicación de paquetería en .NET / C#. Implementación de endpoints CRUD y consultas a base de datos PostgreSQL, y desarrollo del módulo de generación de informes en PDF.",
+    summary: "API REST de una aplicación de paquetería.",
+    achievements: [
+      "Desarrollé endpoints CRUD en C# con consultas a PostgreSQL.",
+      "Hice el módulo que genera los informes en PDF.",
+    ],
     stack: [".NET", "C#", "APIs REST", "PostgreSQL"],
   },
   {
-    role: "Desarrollador de Software (Prácticas profesionales)",
+    role: "Desarrollador de Software",
     company: "EMSI FARMA TECH",
-    period: "Agosto 2024 – Julio 2025",
-    location: "La Habana, Cuba",
-    description:
-      "Desarrollé parte de la capa de borde (edge) de un MES, un sistema de gestión de la producción. Investigué Modbus TCP/RTU, PROFINET y MQTT, e implementé la comunicación por Modbus TCP, MQTT y PROFINET con PLC Siemens S7, además de la detección de alarmas y eventos de auditoría.",
+    period: "Ago 2024 – Jul 2025",
+    location: "Prácticas y tesis · La Habana, Cuba",
+    summary:
+      "Capa de borde de un MES, el sistema que gestiona la producción de una planta.",
+    achievements: [
+      "Conecté el MES con equipos industriales por Modbus TCP, MQTT y PROFINET (PLC Siemens S7). Investigué también Modbus RTU.",
+      "Desarrollé la detección de alarmas y eventos de auditoría, con 71 pruebas unitarias.",
+    ],
     stack: [".NET", "C#", "PostgreSQL", "Modbus", "PROFINET", "S7", "MQTT"],
   },
 ]
