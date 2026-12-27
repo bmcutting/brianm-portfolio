@@ -94,7 +94,7 @@ export const experience: ExperienceItem[] = [
 ]
 
 export const education: TimelineEntry = {
-  role: { es: "Ingeniería en Automática", en: "BEng in Automation Engineering" },
+  role: { es: "Ingeniería en Automática", en: "Degree in Automation Engineering" },
   company: "CUJAE",
   period: "2025",
   location: { es: "La Habana, Cuba", en: "Havana, Cuba" },

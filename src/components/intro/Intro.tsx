@@ -1,7 +1,37 @@
 import Brian from "../../assets/images/BrianPic.webp"
 import { FaFileDownload, FaGithub, FaLinkedinIn } from "react-icons/fa"
+import { language } from "../../i18n/language"
 import { useTranslation } from "../../hooks/useTranslation"
 import { INTRO_TRANSLATIONS } from "./intro.translations"
+
+const highlight = "animate-soft-pulse drop-shadow-md"
+const DotNet = () => <strong className={`text-[#7c5cff] ${highlight}`}>.NET (C#)</strong>
+const ReactName = () => (
+  <strong className={`text-[#087ea4] dark:text-[#61dafb] ${highlight}`}>React</strong>
+)
+const TypeScript = () => (
+  <strong className={`text-[#3178c6] ${highlight}`}>TypeScript</strong>
+)
+
+// Va aquí y no en intro.translations.ts porque lleva las tecnologías resaltadas.
+const SUMMARY = {
+  es: (
+    <>
+      Ingeniero en Automática con perfil híbrido entre automatización industrial y
+      desarrollo fullstack. Backend con <DotNet /> y PostgreSQL, frontend con{" "}
+      <ReactName /> y <TypeScript />, e integración de dispositivos industriales mediante
+      Modbus, PROFINET, S7 y MQTT.
+    </>
+  ),
+  en: (
+    <>
+      Automation engineer with a hybrid background in industrial automation and full-stack
+      development. Backend with <DotNet /> and PostgreSQL, frontend with <ReactName /> and{" "}
+      <TypeScript />, plus industrial device integration over Modbus, PROFINET, S7 and
+      MQTT.
+    </>
+  ),
+}
 
 export const Intro = () => {
   const t = useTranslation(INTRO_TRANSLATIONS)
@@ -30,7 +60,7 @@ export const Intro = () => {
             {t.role}
           </p>
           <p className="max-w-[60ch] mx-auto lg:mx-0 text-base sm:text-lg md:text-xl leading-relaxed text-gray-600 dark:text-gray-400">
-            {t.summary}
+            {SUMMARY[language]}
           </p>
         </div>
       </div>
@@ -51,7 +81,7 @@ export const Intro = () => {
         </div>
         <div className="mt-6 flex flex-wrap items-center justify-center gap-3">
           <a
-            href="/cv/Brian-Michel-Morales-CV-ES.pdf"
+            href={t.cvUrl}
             download
             className="inline-flex items-center gap-2 rounded-lg bg-primary dark:bg-primaryDark px-5 py-2.5 font-semibold text-gray-950 dark:text-backgroundDark transition hover:brightness-95 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primaryInk dark:focus-visible:outline-primaryDark"
           >
