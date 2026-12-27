@@ -3,7 +3,7 @@ import { TimeLineList } from "./TimeLineList"
 export const Timeline = () => {
   return (
     <div className="dark:bg-gray-800 bg-violet-50 p-9 rounded-2xl">
-      <ol className="relative border-s-2 border-gray-200 dark:border-gray-700">
+      <ol>
         <TimeLineList
           title={"🎓 Formación académica"}
           description={

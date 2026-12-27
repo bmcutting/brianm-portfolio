@@ -90,6 +90,95 @@
   @apply font-display text-4xl md:text-5xl font-semibold tracking-tight;
 }
 
+/* Aparición al hacer scroll; se usa desde <Reveal>. */
+.reveal {
+  opacity: 0;
+  transform: translate(var(--from-x, 0px), var(--from-y, 18px));
+  transition:
+    opacity 0.5s ease-out,
+    transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.reveal[data-shown="true"] {
+  opacity: 1;
+  transform: none;
+}
+
+/* Cronologías: cada punto dibuja su tramo de línea y luego muestra su texto. */
+.timeline-item {
+  position: relative;
+  margin-inline-start: calc(var(--indent) + 2px);
+}
+.timeline-item::before {
+  content: "";
+  position: absolute;
+  inset-block: 0;
+  inset-inline-start: calc(-1 * var(--indent) - 2px);
+  width: 2px;
+  background: var(--color-gray-200);
+  transform: scaleY(0);
+  transform-origin: top;
+  transition: transform 0.5s ease-out;
+}
+.dark .timeline-item::before {
+  background: var(--color-gray-700);
+}
+.timeline-dot {
+  position: absolute;
+  top: var(--dot-top);
+  inset-inline-start: calc(-1 * var(--indent) - 11px);
+  transform: scale(0);
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.timeline-content {
+  opacity: 0;
+  transform: translateY(14px);
+  transition:
+    opacity 0.45s ease-out 0.1s,
+    transform 0.45s cubic-bezier(0.22, 1, 0.36, 1) 0.1s;
+}
+.timeline-item[data-shown="true"]::before,
+.timeline-item[data-shown="true"] .timeline-dot,
+.timeline-item[data-shown="true"] .timeline-content {
+  opacity: 1;
+  transform: none;
+}
+
+/* Los elementos entran uno tras otro. Cada <li> define su posición en --i. */
+.cascade > li {
+  opacity: 0;
+  transform: translateY(18px);
+  transition:
+    opacity 0.2s,
+    transform 0.2s;
+}
+.cascade[data-shown="true"] > li {
+  opacity: 1;
+  transform: none;
+  transition:
+    opacity 0.4s ease-out,
+    transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+  transition-delay: calc(var(--i) * var(--step, 70ms) + 60ms);
+}
+
+/* Abre y cierra con suavidad; cerrado no recibe foco ni lo leen los lectores de pantalla. */
+.expandable {
+  display: grid;
+  grid-template-rows: 0fr;
+  visibility: hidden;
+  transition:
+    grid-template-rows 0.45s cubic-bezier(0.22, 1, 0.36, 1),
+    visibility 0s 0.45s;
+}
+.expandable[data-shown="true"] {
+  grid-template-rows: 1fr;
+  visibility: visible;
+  transition-delay: 0s;
+}
+.expandable > div {
+  min-height: 0;
+  overflow: hidden;
+}
+
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,
@@ -97,6 +186,7 @@
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
+    transition-delay: 0s !important;
     scroll-behavior: auto !important;
   }
 }

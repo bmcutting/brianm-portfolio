@@ -1,4 +1,6 @@
 import { experience } from "./experienceData"
+import { Reveal } from "../motion/Reveal"
+import { TimelineItem } from "../motion/TimelineItem"
 
 export const Experience = () => {
   return (
@@ -8,15 +10,19 @@ export const Experience = () => {
       data-section="experience"
     >
       <div className="max-w-4xl mx-auto">
-        <h2 className="section-title mb-12 text-center text-gray-900 dark:text-gray-200">
+        <Reveal
+          as="h2"
+          className="section-title mb-12 text-center text-gray-900 dark:text-gray-200"
+        >
           Experiencia profesional
-        </h2>
+        </Reveal>
 
-        <ol className="relative border-s-2 border-gray-200 dark:border-gray-700">
+        <ol>
           {experience.map((item) => (
-            <li key={item.role + item.period} className="mb-10 ms-6">
-              <div className="absolute w-5 h-5 bg-primary rounded-full mt-1.5 -start-2.75 border-5 border-white dark:border-backgroundDark dark:bg-primaryDark"></div>
-
+            <TimelineItem
+              key={item.role + item.period}
+              className="pb-10 last:mb-10 last:pb-0 [--dot-top:0.375rem] [--indent:1.5rem]"
+            >
               <span className="font-mono text-xs font-medium uppercase tracking-wider tabular-nums text-primaryInk dark:text-primaryDark">
                 {item.period}
               </span>
@@ -51,7 +57,7 @@ export const Experience = () => {
                   </span>
                 ))}
               </div>
-            </li>
+            </TimelineItem>
           ))}
         </ol>
       </div>

@@ -4,6 +4,7 @@ import { ViewMore } from "./ViewMore"
 import { ProjectRow } from "./ProjectRow"
 import { Articles } from "./Articles"
 import { useModal } from "../../hooks/useModal"
+import { Reveal } from "../motion/Reveal"
 
 export const ProjectPage = () => {
   const [selectedProject, setSelectedProject] = useState(null)
@@ -12,11 +13,13 @@ export const ProjectPage = () => {
 
   return (
     <section
-      className="min-h-screen bg-white dark:bg-backgroundDark text-black dark:text-white px-6 py-12"
+      className="min-h-screen overflow-x-clip bg-white dark:bg-backgroundDark text-black dark:text-white px-6 py-12"
       id="projects"
       data-section="projects"
     >
-      <h2 className="section-title text-center mb-12">Mis Proyectos</h2>
+      <Reveal as="h2" className="section-title text-center mb-12">
+        Mis Proyectos
+      </Reveal>
       <div className="mx-auto mb-24 grid max-w-6xl gap-14 lg:gap-22">
         {projects.map((project) => (
           <ProjectRow key={project.title} project={project} onOpen={setSelectedProject} />

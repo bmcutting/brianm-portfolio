@@ -1,12 +1,21 @@
 import { mainHabilities, otherHabilities } from "./habilities"
+import { useShownOnScroll } from "../../hooks/useShownOnScroll"
 
 export const SkillsGrid = () => {
+  const [mainRef, mainShown] = useShownOnScroll()
+  const [otherRef, otherShown] = useShownOnScroll()
+
   return (
     <div className="mx-auto max-w-6xl">
-      <ul className="grid grid-cols-2 gap-3.5 md:grid-cols-5">
-        {mainHabilities.map(({ img, label }) => (
+      <ul
+        ref={mainRef}
+        data-shown={mainShown}
+        className="cascade grid grid-cols-2 gap-3.5 md:grid-cols-5"
+      >
+        {mainHabilities.map(({ img, label }, index) => (
           <li
             key={label}
+            style={{ "--i": index }}
             className="flex flex-col items-center gap-3 rounded-2xl border border-gray-200 bg-gray-50 px-3 py-6 font-display text-lg font-semibold text-gray-900 dark:border-gray-700 dark:bg-gray-800 dark:text-gray-100"
           >
             <img
@@ -23,10 +32,15 @@ export const SkillsGrid = () => {
       <p className="mt-9 mb-4 text-center text-gray-600 dark:text-gray-300">
         También trabajo con
       </p>
-      <ul className="flex flex-wrap justify-center gap-2">
-        {otherHabilities.map(({ icon: Icon, label }) => (
+      <ul
+        ref={otherRef}
+        data-shown={otherShown}
+        className="cascade flex flex-wrap justify-center gap-2 [--step:40ms]"
+      >
+        {otherHabilities.map(({ icon: Icon, label }, index) => (
           <li
             key={label}
+            style={{ "--i": index }}
             className="flex items-center gap-2 rounded-lg border border-gray-200 px-3 py-1.5 font-medium text-gray-900 dark:border-gray-700 dark:text-gray-100"
           >
             <Icon

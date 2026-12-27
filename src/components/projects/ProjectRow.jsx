@@ -1,5 +1,6 @@
 import { FiArrowUpRight } from "react-icons/fi"
 import { ProjectMedia } from "./ProjectMedia"
+import { Reveal } from "../motion/Reveal"
 
 const ProjectLink = ({ href, label, title }) => (
   <a
@@ -20,13 +21,13 @@ export const ProjectRow = ({ project, onOpen }) => {
 
   return (
     <article className="group grid items-center gap-6 lg:grid-cols-[1.35fr_1fr] lg:gap-13 lg:even:grid-cols-[1fr_1.35fr]">
-      <div className="lg:group-even:order-2">
+      <Reveal className="lg:[--from-x:-2.5rem] lg:[--from-y:0px] lg:group-even:order-2 lg:group-even:[--from-x:2.5rem]">
         <ProjectMedia
           project={project}
           className="w-full aspect-2/1 rounded-2xl border border-gray-200 dark:border-white/15"
         />
-      </div>
-      <div>
+      </Reveal>
+      <Reveal>
         <h3 className="font-display text-2xl lg:text-4xl font-semibold tracking-tight">
           {title}
         </h3>
@@ -58,7 +59,7 @@ export const ProjectRow = ({ project, onOpen }) => {
           {article && <ProjectLink href={article} label="Artículo" title={title} />}
           {deploy && <ProjectLink href={deploy} label="Web" title={title} />}
         </div>
-      </div>
+      </Reveal>
     </article>
   )
 }
