@@ -8,12 +8,12 @@
 @custom-variant dark (&:where(.dark, .dark *));
 
 @theme {
-  --color-primary: #59b256;
-  --color-primaryDark: #c9a0dc;
-  /* Verde para texto y foco en modo claro: #59b256 sobre blanco no llega al contraste mínimo. */
-  --color-primaryInk: #2f7a2d;
+  --color-primary: #957af0;
+  --color-primaryDark: #ab93fb;
+  /* Violeta para texto y foco en modo claro: #957af0 sobre blanco no llega al contraste mínimo. */
+  --color-primaryInk: #6340c9;
   --color-background: #ffffff;
-  --color-backgroundDark: #1e1f25;
+  --color-backgroundDark: #0e1a2f;
 
   /* Tres roles: títulos (display), texto (sans) y datos técnicos (mono). */
   --font-display: "Space Grotesk Variable", ui-sans-serif, system-ui, sans-serif;
@@ -39,6 +39,9 @@
   html.dark {
     --scrollbar-thumb: #4f5464;
     --scrollbar-thumb-hover: #7b8194;
+    /* Tarjetas y bordes en azul noche, a juego con el fondo. */
+    --color-gray-800: #172743;
+    --color-gray-700: #2a3d60;
     background-color: var(--color-backgroundDark);
   }
 
