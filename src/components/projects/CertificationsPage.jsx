@@ -1,10 +1,12 @@
 import { useCallback, useState } from "react"
 import { FiArrowUpRight } from "react-icons/fi"
-import { certifications } from "./certifications"
+import { certifications, featuredCount } from "./certifications"
 import { useModal } from "../../hooks/useModal"
 
 export const CertificationsPage = () => {
   const [zoomed, setZoomed] = useState(null)
+  const [showAll, setShowAll] = useState(false)
+  const visible = showAll ? certifications : certifications.slice(0, featuredCount)
   const closeZoom = useCallback(() => setZoomed(null), [])
   useModal(zoomed !== null, closeZoom)
 
@@ -16,17 +18,20 @@ export const CertificationsPage = () => {
     >
       <h2 className="section-title text-center mb-12">Certificaciones</h2>
 
-      <ul className="mx-auto grid max-w-6xl gap-4 md:grid-cols-2">
-        {certifications.map((certification) => (
+      <ul
+        id="certifications-list"
+        className="mx-auto grid max-w-6xl gap-4 md:grid-cols-3 lg:gap-6"
+      >
+        {visible.map((certification) => (
           <li
             key={certification.id}
-            className="grid grid-cols-[7.5rem_1fr] overflow-hidden rounded-2xl border border-gray-200 bg-gray-50 dark:border-gray-700 dark:bg-gray-800"
+            className="grid grid-cols-[7.5rem_1fr] overflow-hidden rounded-2xl border md:block border-gray-200 bg-gray-50 dark:border-gray-700 dark:bg-gray-800"
           >
             <button
               type="button"
               onClick={() => setZoomed(certification)}
               aria-label={`Ampliar certificación ${certification.title}`}
-              className="flex min-h-24 cursor-zoom-in items-center bg-white p-1.5 focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-primaryInk"
+              className="flex min-h-24 w-full cursor-zoom-in items-center border-gray-200 bg-white p-1.5 md:block md:aspect-3/2 md:border-b md:p-3 dark:border-gray-700 focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-primaryInk"
             >
               <img
                 src={certification.img}
@@ -35,19 +40,21 @@ export const CertificationsPage = () => {
                 decoding="async"
                 width="900"
                 height="600"
-                className="h-auto max-h-28 w-full object-contain transition-transform duration-300 hover:scale-105"
+                className="h-auto w-full object-contain md:h-full transition-transform duration-300 hover:scale-[1.02]"
               />
             </button>
-            <div className="self-center px-4 py-3.5 leading-snug">
-              <h3 className="font-semibold">{certification.title}</h3>
-              <p className="mt-1 mb-1.5 text-sm text-gray-600 dark:text-gray-300">
+            <div className="self-center px-4 py-3.5 md:px-5 md:pt-4.5 md:pb-5">
+              <h3 className="font-display text-base leading-tight lg:text-lg font-semibold tracking-tight">
+                {certification.title}
+              </h3>
+              <p className="mt-1 mb-1.5 text-sm text-gray-600 md:mb-2.5 lg:text-base dark:text-gray-300">
                 {certification.issuer} · {certification.date}
               </p>
               <a
                 href={certification.link}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-1 text-sm font-semibold text-primaryInk underline-offset-4 hover:underline dark:text-primaryDark"
+                className="inline-flex items-center gap-1 font-semibold text-primaryInk underline-offset-4 hover:underline dark:text-primaryDark"
               >
                 Ver certificado
                 <span className="sr-only"> de {certification.title}</span>
@@ -57,6 +64,18 @@ export const CertificationsPage = () => {
           </li>
         ))}
       </ul>
+
+      <div className="mt-8 text-center">
+        <button
+          type="button"
+          onClick={() => setShowAll((current) => !current)}
+          aria-expanded={showAll}
+          aria-controls="certifications-list"
+          className="cursor-pointer rounded-lg border border-gray-300 px-5 py-2.5 font-semibold transition-colors hover:bg-gray-100 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primaryInk dark:border-gray-600 dark:hover:bg-gray-800 dark:focus-visible:outline-primaryDark"
+        >
+          {showAll ? "Ver menos" : `Ver todas (${certifications.length})`}
+        </button>
+      </div>
 
       {zoomed && (
         /* El overlay cierra al pulsar fuera; el teclado se cubre con Escape y el botón Cerrar. */
