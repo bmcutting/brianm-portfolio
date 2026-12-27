@@ -2,7 +2,7 @@ import { FaWhatsapp } from "react-icons/fa"
 
 const PORTFOLIO_URL = "https://brianmichel.dev/"
 const shareText = encodeURIComponent(
-  `Mira mi portfolio como Desarrollador de Software 👉 ${PORTFOLIO_URL}`
+  `Mira el portfolio de Brian Michel, desarrollador fullstack 👉 ${PORTFOLIO_URL}`
 )
 const whatsappShareUrl = `https://wa.me/?text=${shareText}`
 

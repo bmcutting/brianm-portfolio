@@ -6,21 +6,23 @@ export const Timeline = () => {
       <ol className="relative border-s-2 border-gray-200 dark:border-gray-700">
         <TimeLineList
           title={"🎓 Formación académica"}
-          description={"Ingeniero en Automática, especializado en software industrial."}
+          description={
+            "Ingeniero en Automática por la CUJAE (La Habana), con una tesis sobre software industrial."
+          }
         />
         <TimeLineList
           title={"💼 Experiencia profesional"}
           description={
-            "Frontend en DealerNode, backend .NET y prácticas en software industrial (MES) en EMSI Farma Tech."
+            "Frontend en DealerNode, backend con .NET y prácticas en software industrial en EMSI Farma Tech."
           }
         />
         <TimeLineList
           title={"🧠 Backend"}
-          description={" Desarrollo con .NET (C#), APIs REST y arquitecturas limpias."}
+          description={"API REST con .NET (C#) y PostgreSQL, y arquitecturas limpias."}
         />
         <TimeLineList
           title={"🎨 Frontend"}
-          description={" Interfaces modernas con React y Tailwind CSS."}
+          description={"Interfaces con React, TypeScript y Tailwind CSS."}
         />
       </ol>
     </div>

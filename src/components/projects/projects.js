@@ -13,8 +13,30 @@ export const projects = [
       "https://dev.to/bmcutting/una-interfaz-de-software-para-protocolos-industriales-15g9",
     description:
       "Componente abierto en C# que puedes integrar en tu aplicación para centralizar los datos de dispositivos con distintos protocolos. Ya funciona con Modbus TCP y MQTT, y sigue en desarrollo.",
-    details:
-      "Componente pequeño y reutilizable, pensado para integrarse en proyectos más grandes, que nace de mi experiencia desarrollando la capa edge de un MES. Es además la implementación de referencia de mi artículo «Una interfaz de software para protocolos industriales». Quien consume los datos programa contra IDeviceChannel y recibe siempre un Reading con el mismo tipo de valor, sin saber qué protocolo hay debajo; añadir un protocolo nuevo es implementar la interfaz una vez más, sin tocar los canales existentes. Incluye canales Modbus TCP (NModbus) y MQTT (MQTTnet), errores modelados con Result en lugar de excepciones, configuración de la instalación desde JSON, un esclavo Modbus en memoria para probar sin hardware y una demo de una habitación de hospital con cinco dispositivos repartidos entre ambos protocolos. Stack: C#, .NET 9, NModbus, MQTTnet.",
+    details: [
+      {
+        label: "Qué resuelve",
+        text: "Cada protocolo entrega los datos a su manera. Con DeviceChannel, tu aplicación los recibe siempre en el mismo formato, sin saber qué protocolo hay debajo.",
+      },
+      {
+        label: "Cómo funciona",
+        text: "Tu código usa un único contrato, IDeviceChannel. Para añadir un protocolo, se implementa esa interfaz sin tocar los canales que ya existen.",
+      },
+      {
+        label: "Qué incluye",
+        items: [
+          "Canales para Modbus TCP y MQTT.",
+          "Configuración de los dispositivos desde un archivo JSON.",
+          "Errores previstos devueltos como resultado, sin excepciones.",
+          "Un dispositivo Modbus simulado para probar sin hardware.",
+          "Una demo: una habitación de hospital con cinco dispositivos.",
+        ],
+      },
+      {
+        label: "Origen",
+        text: "Nace de mi experiencia con la capa de borde de un MES y acompaña a mi artículo sobre protocolos industriales.",
+      },
+    ],
     github: "https://github.com/bmcutting/multi-protocol-device-interface",
     deploy: null,
     image: DeviceChannelLight,
@@ -24,12 +46,29 @@ export const projects = [
   },
   {
     title: "DealerNode",
-    subtitle: "ERP automotriz",
+    subtitle: "ERP para concesionarios",
     stack: ["React 19", "TypeScript", "Tailwind CSS 4"],
     description:
-      "Desarrollo frontend de features end-to-end sobre un ERP automotriz en React 19 y TypeScript.",
-    details:
-      "Aplicación ERP para concesionarios (DealerNode) que reúne en una sola aplicación procesos que antes se gestionaban en hojas de Excel. Desarrollo features completas, como el módulo de calendario de pagos, además de formularios, tablas con filtrado y paginación, modales y flujos multipaso. La integración con las APIs REST se realiza mediante servicios HTTP tipados y un patrón Mapper para la conversión DTO → dominio. Stack: React 19, TypeScript, Vite, Tailwind CSS 4, React Router 7 y Axios.",
+      "ERP que reúne en una sola aplicación lo que los concesionarios llevaban en hojas de Excel. Desarrollo funcionalidades completas del frontend con React y TypeScript.",
+    details: [
+      {
+        label: "Problema",
+        text: "Los concesionarios gestionaban los pagos de sus clientes y otros procesos en hojas de Excel.",
+      },
+      {
+        label: "Mi parte",
+        items: [
+          "CRM: mensajería con los clientes en tiempo real (WebSocket), con historial y archivos adjuntos.",
+          "Calendario de cobros: vistas de mes, semana y día, cambio de fechas arrastrando y exportación a Excel y PDF.",
+          "Pagos: gestión de enlaces de pago y reembolsos.",
+          "Histórico de inventario: qué coches había en cualquier fecha y qué ha cambiado desde entonces.",
+        ],
+      },
+      {
+        label: "Resultado",
+        text: "La plataforma está en producción y la usan entre 10 y 20 concesionarios. Mi trabajo incluye más de 100 archivos de pruebas automatizadas.",
+      },
+    ],
     github: null,
     deploy: "https://www.dealernode.net/",
     image: DealerNode,
@@ -48,13 +87,15 @@ export const projects = [
       },
       {
         label: "Mi parte",
-        text: "Dentro de un proyecto mayor, desarrollé la interfaz común de comunicación con los equipos (Modbus TCP, MQTT y PROFINET con PLC Siemens S7) y el sistema de monitoreo de alarmas y eventos de auditoría, preparado para añadir nuevos métodos de detección.",
+        items: [
+          "Interfaz común para comunicarse con los equipos por Modbus TCP, MQTT y PROFINET con PLC Siemens S7.",
+          "Sistema que detecta y registra alarmas y eventos de auditoría, preparado para añadir nuevos métodos de detección.",
+        ],
       },
       {
         label: "Resultado",
-        text: "Validado con 71 pruebas unitarias, una prueba integradora y pruebas con equipo industrial real.",
+        text: "Superó 71 pruebas unitarias, una prueba de integración y pruebas con equipos industriales reales.",
       },
-      { label: "Stack", text: ".NET, C#, Modbus TCP, PROFINET, MQTT." },
     ],
     github: null,
     deploy: null,
