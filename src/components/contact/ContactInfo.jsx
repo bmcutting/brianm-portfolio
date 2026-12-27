@@ -69,7 +69,7 @@ export const ContactInfo = () => {
         <InfoRow label="GitHub">
           <ExternalLink href="https://github.com/bmcutting">@bmcutting</ExternalLink>
         </InfoRow>
-        <InfoRow label="Ubicación">Tarragona, España · híbrido o presencial</InfoRow>
+        <InfoRow label="Ubicación">Tarragona, España</InfoRow>
         <InfoRow label="Estado">
           <span className="flex items-center gap-2.5">
             <span
